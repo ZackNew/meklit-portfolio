@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-text-dark;
+  }
+}
+
+@theme {
+  --color-cream: #FEEAE3;
+  --color-cream-dark: #EDD5CD;
+  --color-brown: #3D2817;
+  --color-brown-light: #5A3D2B;
+  --color-accent: #D4A574;
+  --color-text-dark: #2C1810;
+  --color-text-light: #6B5D52;
+
+  --color-rose: #E8B4B8;
+  --color-rose-light: #F5D5D8;
+  --color-blush: #F4E4E6;
+  --color-mauve: #D4A5A5;
+}
+
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+}
+
+.torn-edge {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Bottom torn edge */
+.torn-edge::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 40px;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml;utf8,\
+  <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'>\
+    <path d='M0 0 L5 5 L10 2 L15 6 L20 1 L25 7 L30 3 L35 8 L40 4 L45 9 L50 0 L55 10 L60 5 L65 11 L70 6 L75 12 L80 7 L85 13 L90 8 L95 14 L100 0 V20 H0 Z' fill='%23FEEAE3' />\
+  </svg>");
+  mask-size: 100% 100%;
+  z-index: 2;
+}
+
+/* Optional: top torn edge */
+.torn-edge-top::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 40px;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  transform: rotate(180deg);
+  background-image: url("data:image/svg+xml;utf8,\
+  <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'>\
+    <path d='M0 0 L5 5 L10 2 L15 6 L20 1 L25 7 L30 3 L35 8 L40 4 L45 9 L50 0 L55 10 L60 5 L65 11 L70 6 L75 12 L80 7 L85 13 L90 8 L95 14 L100 0 V20 H0 Z' fill='%23FEEAE3' />\
+  </svg>");
+  mask-size: 100% 100%;
+  z-index: 2;
+}
